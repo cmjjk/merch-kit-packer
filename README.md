@@ -1,4 +1,4 @@
-# 202 · Комплектовщик мерча на мероприятие
+# Комплектовщик мерча на мероприятие
 
 `merch-kit-packer` — браузерное приложение без сервера. Координатор загружает CSV со списком участников и размерами, вводит или импортирует остатки склада и получает:
 
@@ -9,17 +9,25 @@
 
 Проекты хранятся в браузере (IndexedDB).
 
-## Быстрый старт: готовая сборка
+## Быстрый старт
 
-Готовая статическая сборка лежит в `dist/` (входит в ZIP-выпуск, в git не коммитится). Откройте её через локальный HTTP-сервер:
+Требования: Node.js 22.12 или новее, npm 10+.
 
 ```bash
-node scripts/serve-static.mjs --dir dist --port 4202 --base /   # Node.js 22.12+
-# или
-python3 -m http.server 4202 --directory dist
+npm ci
+npm run dev
 ```
 
-Откройте http://127.0.0.1:4202/ (или http://localhost:4202/). Сборка работает и из корня сайта, и из вложенного пути, например `https://<user>.github.io/merch-kit-packer/`.
+Откройте http://localhost:5202/.
+
+Для запуска production-сборки:
+
+```bash
+npm run build
+npm run serve:dist
+```
+
+Откройте http://127.0.0.1:4202/. Папка `dist/` создаётся при сборке и не хранится в Git.
 
 ## Демонстрационный сценарий
 
@@ -41,25 +49,18 @@ python3 -m http.server 4202 --directory dist
 
 Разделитель — запятая, точка с запятой или табуляция (вставка из Excel и Google Таблиц), определяется автоматически. Понимаются русские заголовки (`ИД`, `ФИО`, `Команда`, `артикул`, `размер`, `количество`). Примеры лежат в `demo/`, описание — в `demo/README.md`.
 
-## Разработка
-
-Требования: Node.js 22.12 или новее, npm 10+.
-
-```bash
-npm ci
-npm run dev                 # http://localhost:5202/
-```
-
 ## Проверки и сборка
 
 ```bash
 npm run typecheck
-npm test                    # Vitest: CSV, распределение, эталонное сравнение, замены, выгрузки, замер ядра
-npm run build               # сборка в dist/
-npm run e2e:install         # один раз: Chromium для Playwright
-npm run e2e                 # Playwright по dist/ (вложенный путь /merch-kit-packer/ и корень), порты 4202 и 4212
-npm run verify              # всё подряд
+npm test
+npm run build
+npm run e2e:install
+npm run e2e
+npm run verify
 ```
+
+Юнит-тесты запускаются через Vitest, сквозные — через Playwright. Перед первым запуском сквозных тестов установите Chromium командой `npm run e2e:install`. Команда `npm run verify` выполняет проверку типов, юнит-тесты, сборку и сквозные тесты.
 
 Синтетические данные для замеров: `node scripts/make-synthetic.mjs 1000 participants > participants-1000.csv`, `node scripts/make-synthetic.mjs 1000 stock > stock-1000.csv`.
 
@@ -76,7 +77,7 @@ npm run verify              # всё подряд
 | `demo/` | демонстрационные CSV |
 | `e2e/` | сквозные сценарии Playwright |
 | `scripts/` | статический сервер, генератор синтетики, сборка файла лицензий |
-| `dist/` | готовая сборка (в ZIP) |
+| `dist/` | результат сборки |
 
 ## Выгрузки
 

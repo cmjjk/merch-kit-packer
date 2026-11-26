@@ -43,6 +43,6 @@ describe('замер ядра на синтетических данных', () 
 
       expect(p.ms + a.ms + sheets.ms).toBeLessThan(n === 1000 ? 100 : 1000);
     }
-    console.log(`PERF202-CORE ${JSON.stringify(out)}`);
+    console.log(`PERF-CORE ${JSON.stringify(out)}`);
   });
 });

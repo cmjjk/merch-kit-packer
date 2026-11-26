@@ -11,4 +11,4 @@
 
 ## Лицензии кода в сборке
 
-В `dist/` попадает код production-зависимостей `react`, `react-dom`, `scheduler` (MIT). Сборщик удаляет лицензионные комментарии, поэтому тексты лицензий лежат в `public/THIRD_PARTY_LICENSES.txt` → `dist/THIRD_PARTY_LICENSES.txt`. Файл пересобирается из `node_modules` перед каждой сборкой (`scripts/third-party-licenses.mjs`). Dev-зависимости (Vite, TypeScript, Vitest, Playwright и их транзитивные пакеты, включая пакеты под MPL-2.0 и Apache-2.0) в сборку и ZIP не входят, их версии зафиксированы в `package-lock.json`.
+В `dist/` попадает код production-зависимостей `react`, `react-dom`, `scheduler` (MIT). Сборщик удаляет лицензионные комментарии, поэтому тексты лицензий лежат в `public/THIRD_PARTY_LICENSES.txt` → `dist/THIRD_PARTY_LICENSES.txt`. Файл пересобирается из `node_modules` перед каждой сборкой (`scripts/third-party-licenses.mjs`). Dev-зависимости (Vite, TypeScript, Vitest, Playwright и их транзитивные пакеты, включая пакеты под MPL-2.0 и Apache-2.0) в production-сборку не входят, их версии зафиксированы в `package-lock.json`.

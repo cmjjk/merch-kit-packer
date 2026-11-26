@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { demoFile, importDemoFiles, openFresh, stepTo, waitSaved } from './helpers';
 
-test.describe('сценарий приёмки ТЗ', () => {
+test.describe('распределение комплектов', () => {
   test('12 участников и 10 футболок → дефицит 2 с привязкой к участникам → +2 футболки → дефицит исчез', async ({ page }) => {
     await openFresh(page);
     await importDemoFiles(page);

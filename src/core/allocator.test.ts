@@ -18,7 +18,7 @@ function demoInputs(stockFile = 'stock-10-tshirts.csv') {
 
 const ov = (id: string, participantId: string, sku: string, size: string, confirmedAt: number): Override => ({ id, participantId, sku, size, confirmedAt });
 
-describe('приёмка ТЗ: 12 участников и 10 футболок', () => {
+describe('распределение: 12 участников и 10 футболок', () => {
   it('дефицит ровно 2 футболки с привязкой к участникам', () => {
     const { participants, stock } = demoInputs();
     const r = allocate(participants, stock, []);

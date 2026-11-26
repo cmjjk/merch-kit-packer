@@ -126,7 +126,7 @@ test('1 000 участников: вставка, расчёт, ввод и ав
   const saveMs = await measured(page);
 
   const result = { pasteMs, pasteEv, resultMs, resultEv, shortage, typingEv, saveWith5ProjectsMs: saveMs };
-  console.log(`PERF202 ${JSON.stringify(result)}`);
+  console.log(`PERF-E2E ${JSON.stringify(result)}`);
   test.info().annotations.push({ type: 'perf', description: JSON.stringify(result) });
   expect(pasteMs).toBeLessThan(1000);
   expect(resultMs).toBeLessThan(1000);

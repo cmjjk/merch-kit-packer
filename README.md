@@ -81,11 +81,3 @@ npm run verify              # всё подряд
 ## Выгрузки
 
 На шаге «Распределение»: «Выдача» (`participant_id,name,team,sku,item,requested_size,issued_size,status`), «Дефицит» (`participant_id,name,sku,item,size,missing_qty`), «Остатки по позициям» (`sku,size,initial_qty,issued_qty,remaining_qty,shortage_qty`). Разделитель — запятая или точка с запятой (для Excel). Файлы в UTF-8 с BOM. Значения, начинающиеся с `=`, `+`, `-`, `@`, экранируются от выполнения как формулы. Весь проект сохраняется кнопкой «Сохранить JSON» и открывается кнопкой «Открыть JSON».
-
-## Публикация
-
-Инструкция по публикации — в [`PUBLISH_TO_GITHUB.md`](PUBLISH_TO_GITHUB.md), workflow GitHub Pages — `.github/workflows/pages.yml`.
-
-Результаты проверок — в [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md).
-
-Лицензия на код проекта не назначена: выберите её перед публичной публикацией. Тексты лицензий библиотек, попавших в сборку, лежат в `dist/THIRD_PARTY_LICENSES.txt`.

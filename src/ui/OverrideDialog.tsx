@@ -16,7 +16,6 @@ interface Props {
   onClose: () => void;
 }
 
-/** Модальное окно ручной замены размера на базе <dialog>: фокус удерживается внутри, Esc закрывает. */
 export function OverrideDialog({ participant, initialSku, participants, stock, overrides, result, names, onConfirm, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const sizeRef = useRef<HTMLSelectElement>(null);
@@ -38,7 +37,7 @@ export function OverrideDialog({ participant, initialSku, participants, stock, o
   useEffect(() => {
     const d = ref.current;
     if (d && !d.open) d.showModal();
-    // showModal() фокусирует первое поле; главное действие — выбор размера.
+
     sizeRef.current?.focus();
     return () => d?.close();
   }, []);
@@ -52,7 +51,7 @@ export function OverrideDialog({ participant, initialSku, participants, stock, o
     () => (need && size ? { id: candidateId, participantId: participant.id, sku: need.sku, size, confirmedAt: Number.MAX_SAFE_INTEGER } : null),
     [candidateId, participant.id, need, size],
   );
-  // confirmedAt = MAX: в предпросмотре новая замена идёт после уже подтверждённых, как и после подтверждения.
+
   const preview = useMemo(
     () => (candidate ? previewOverride(participants, stock, overrides, result, candidate) : null),
     [candidate, participants, stock, overrides, result],

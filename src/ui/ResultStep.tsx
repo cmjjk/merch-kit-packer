@@ -67,7 +67,7 @@ export function ResultStep(props: Props) {
     returnFocusRef.current = document.activeElement as HTMLElement | null;
     setDialog({ participant: p, sku });
   };
-  /** После закрытия фокус возвращается на кнопку, открывшую диалог; если её строки больше нет — к списку замен. */
+
   const closeDialog = (confirmed: boolean) => {
     setDialog(null);
     const back = returnFocusRef.current;

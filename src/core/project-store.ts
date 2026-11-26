@@ -1,7 +1,3 @@
-/**
- * Проекты хранятся в IndexedDB (база merch-kit-packer, хранилище projects).
- * Если IndexedDB недоступен, работает хранилище в памяти и интерфейс предупреждает, что данные не сохранятся.
- */
 import type { Override } from './allocator';
 import type { StockDraftRow } from './csv-import';
 
@@ -9,9 +5,9 @@ export interface Project {
   version: 1;
   id: string;
   name: string;
-  /** Исходный текст CSV участников — источник истины, разбирается при каждом расчёте. */
+
   participantsCsv: string;
-  /** Строки остатков как ввёл пользователь (строками, чтобы сохранять и черновик с ошибками). */
+
   stockRows: StockDraftRow[];
   overrides: Override[];
   delimiter: ',' | ';';
@@ -32,10 +28,7 @@ export interface ProjectStore {
   list(): Promise<ProjectSummary[]>;
   get(id: string): Promise<Project | null>;
   put(p: Project): Promise<void>;
-  /**
-   * Оптимистичная запись: сохраняет, только если в базе та версия (updatedAt), от которой шла правка.
-   * Иначе возвращает текущую запись — её изменила другая вкладка. Проверка и запись — в одной транзакции.
-   */
+
   putIfVersion(p: Project, expectedUpdatedAt: number): Promise<PutResult>;
   remove(id: string): Promise<void>;
 }
@@ -157,7 +150,6 @@ export async function openStore(): Promise<ProjectStore> {
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
-/** Приводит запись к актуальной форме и отбрасывает некорректные поля. null — запись непригодна. */
 export function normalizeProject(raw: unknown): Project | null {
   if (!isObj(raw) || typeof raw.id !== 'string' || typeof raw.name !== 'string') return null;
   const rows = Array.isArray(raw.stockRows) ? raw.stockRows : [];

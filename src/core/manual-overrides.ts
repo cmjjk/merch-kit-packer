@@ -1,16 +1,12 @@
-/**
- * Ручные замены размера. Замена действует только после подтверждения и списывается раньше автоматического
- * распределения, поэтому может забрать единицу у участника ниже по списку. Перед подтверждением показываем последствия.
- */
 import { allocate, type AllocationResult, type Override } from './allocator';
 import type { Participant, StockItem } from './csv-import';
 
 export interface OverridePreview {
-  /** Хватает ли остатка на замену с учётом подтверждённых замен. */
+
   feasible: boolean;
-  /** Участники, у которых из-за замены появится новый дефицит. */
+
   newShortages: Array<{ participantId: string; name: string; sku: string; size: string }>;
-  /** Освободится ли текущая единица участника (была выдана автоматически). */
+
   freesSize: string | null;
   replacesOverride: Override | null;
   after: AllocationResult;

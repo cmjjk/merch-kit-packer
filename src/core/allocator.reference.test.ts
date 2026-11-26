@@ -2,10 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { allocate, type Override } from './allocator';
 import type { Participant, StockItem } from './csv-import';
 
-/**
- * Эталон, написанный отдельно и максимально буквально по псевдокоду ТЗ: склад как список единиц,
- * каждая выдача удаляет одну единицу из списка. Сравниваем с allocate() на случайных данных.
- */
 function reference(participants: Participant[], stock: StockItem[], overrides: Override[]) {
   const units: Array<{ sku: string; size: string }> = [];
   for (const s of stock) for (let i = 0; i < s.qty; i += 1) units.push({ sku: s.sku, size: s.size });
@@ -52,11 +48,11 @@ describe('allocate() совпадает с эталоном', () => {
         id: `U${i}`,
         name: `U${i}`,
         team: '',
-        // Порядок строк не совпадает с порядком в массиве — распределитель обязан сортировать.
+
         line: 2 + ((i * 7) % n) + (i >= n ? n : 0),
         needs: skus.filter(() => rand() < 0.8).map((sku) => ({ sku, size: pick(sizes) })),
       }));
-      // Делаем номера строк уникальными.
+
       participants.forEach((p, i) => (p.line = 2 + ((i * 7919) % 1000) * 100 + i));
       const stock: StockItem[] = [];
       for (const sku of skus) for (const size of sizes) if (rand() < 0.7) stock.push({ sku, size, qty: Math.floor(rand() * 6), name: '' });
@@ -65,7 +61,7 @@ describe('allocate() совпадает с эталоном', () => {
         participantId: rand() < 0.1 ? 'ghost' : `U${Math.floor(rand() * n)}`,
         sku: pick(skus),
         size: pick(sizes),
-        confirmedAt: Math.floor(rand() * 5), // одинаковые моменты — порядок по id
+        confirmedAt: Math.floor(rand() * 5),
       }));
       const got = allocate(participants, stock, overrides);
       const ref = reference(participants, stock, overrides);

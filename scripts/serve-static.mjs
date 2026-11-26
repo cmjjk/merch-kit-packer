@@ -1,7 +1,5 @@
 #!/usr/bin/env node
-// Минимальный статический сервер без зависимостей: раздаёт папку сборки под заданным путём.
-// Нужен, чтобы проверить сборку так же, как её откроет GitHub Pages (https://<user>.github.io/<repo>/).
-//   node scripts/serve-static.mjs --dir dist --port 4206 --base /practice-multi-timer/
+
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';

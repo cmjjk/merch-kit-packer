@@ -15,7 +15,6 @@ interface Props {
 
 const PREVIEW_LIMIT = 200;
 
-/** Позиции начала и конца строки с номером line (с 1) в тексте. */
 function lineRange(text: string, line: number): [number, number] {
   let start = 0;
   for (let i = 1; i < line; i += 1) {
@@ -47,7 +46,7 @@ export function ParticipantsStep({ headingRef, csv, parsed, onChange, onNext, an
     const [s, e] = lineRange(area.value, line);
     area.focus();
     area.setSelectionRange(s, e);
-    // Прокрутка к выделенной строке.
+
     const lh = parseFloat(getComputedStyle(area).lineHeight) || 20;
     area.scrollTop = Math.max(0, (line - 3) * lh);
   };

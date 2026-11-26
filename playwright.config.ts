@@ -1,8 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Сквозные тесты идут по готовой сборке dist/, опубликованной под вложенным путём,
-// как на GitHub Pages. Сначала выполните npm run build (или используйте dist/ из архива).
-// E2E_BASE_URL=http://host:port/path/ — проверить уже запущенный сервер, без встроенного.
 const external = process.env.E2E_BASE_URL;
 const NESTED = 'http://127.0.0.1:4202/merch-kit-packer/';
 const ROOT = 'http://127.0.0.1:4212/';

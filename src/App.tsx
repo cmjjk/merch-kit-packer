@@ -39,7 +39,7 @@ function rememberLast(id: string | null) {
     if (id) localStorage.setItem(LAST_KEY, id);
     else localStorage.removeItem(LAST_KEY);
   } catch {
-    /* не критично */
+
   }
 }
 
@@ -61,12 +61,11 @@ const BACKUP_KEY = 'mkp.unsaved';
 const TAB_ID = makeId();
 type SyncMessage = { tab: string; type: 'saved' | 'created' | 'deleted'; id: string; updatedAt?: number };
 
-/** Синхронная резервная копия несохранённой правки при выгрузке страницы (IndexedDB асинхронен и может не успеть). */
 function writeBackup(project: Project, base: number | null) {
   try {
     localStorage.setItem(BACKUP_KEY, JSON.stringify({ project, base }));
   } catch {
-    /* переполнение — остаётся попытка записи в IndexedDB */
+
   }
 }
 
@@ -87,7 +86,7 @@ function clearBackup() {
   try {
     localStorage.removeItem(BACKUP_KEY);
   } catch {
-    /* не критично */
+
   }
 }
 
@@ -102,7 +101,7 @@ export function App() {
   const [conflict, setConflict] = useState<Project | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const pendingRef = useRef<Project | null>(null);
-  /** Версия (updatedAt) в базе, от которой идут текущие правки. */
+
   const baseRef = useRef<number | null>(null);
   const projectRef = useRef<Project | null>(null);
   projectRef.current = project;
@@ -120,7 +119,7 @@ export function App() {
     try {
       channelRef.current?.postMessage({ ...m, tab: TAB_ID });
     } catch {
-      /* канал закрыт */
+
     }
   }, []);
 
@@ -141,7 +140,7 @@ export function App() {
       let list = await s.list();
       const last = readLast();
       let target = list.find((p) => p.id === last) ?? list[0];
-      // Несохранённая правка с прошлого закрытия вкладки.
+
       const backup = takeBackup();
       if (backup) {
         const db = await s.get(backup.project.id);
@@ -189,7 +188,6 @@ export function App() {
     }
   }, [store, refreshList, post]);
 
-  /** Записи идут строго по очереди: иначе вторая запись сравнивала бы версию до окончания первой. */
   const flush = useCallback(() => {
     if (timerRef.current) {
       clearTimeout(timerRef.current);
@@ -199,7 +197,6 @@ export function App() {
     return chainRef.current;
   }, [doFlush]);
 
-  // Перед выгрузкой: синхронная копия в localStorage и попытка записи.
   useEffect(() => {
     const onHide = () => {
       if (!pendingRef.current) return;
@@ -215,7 +212,6 @@ export function App() {
     };
   }, [flush]);
 
-  // Другие вкладки: список проектов, обновление открытого проекта, конфликт.
   useEffect(() => {
     if (!store || typeof BroadcastChannel === 'undefined') return undefined;
     const ch = new BroadcastChannel('merch-kit-packer');
@@ -345,7 +341,6 @@ export function App() {
     return null;
   };
 
-  // Производные данные: разбор CSV и расчёт. Текст CSV откладываем, чтобы ввод не тормозил на больших файлах.
   const csvText = useDeferredValue(project?.participantsCsv ?? '');
   const parsed = useMemo(() => parseParticipants(csvText), [csvText]);
   const stockCheck = useMemo(() => validateStockRows(project?.stockRows ?? []), [project?.stockRows]);

@@ -30,7 +30,7 @@ describe('приёмка ТЗ: 12 участников и 10 футболок', 
     const sheets = buildSheets(participants, r, itemNames(stock));
     const sum = summarize(sheets, r);
     expect(sum).toMatchObject({ participants: 12, completeKits: 10, incompleteKits: 2, shortageUnits: 2, issuedUnits: 34 });
-    // Собранная часть неполного комплекта сохраняется: у P11 есть бейдж и стикеры.
+
     const p11 = sheets.find((s) => s.participant.id === 'P11');
     expect(p11?.lines.map((l) => `${l.sku}:${l.status}`)).toEqual(['TSHIRT:short', 'BADGE:issued', 'STICKERS:issued']);
   });
@@ -51,18 +51,18 @@ describe('приёмка ТЗ: 12 участников и 10 футболок', 
     const a = allocate(participants, stock, []);
     const b = allocate(participants, stock, []);
     expect(b).toEqual(a);
-    expect(JSON.stringify(stock)).toBe(snapshot); // вход не мутируется
+    expect(JSON.stringify(stock)).toBe(snapshot);
   });
 });
 
 describe('ручные замены', () => {
   it('подтверждённая замена списывается первой и видна в результате', () => {
     const { participants, stock } = demoInputs();
-    // P12 просит XL, единственный XL уходит P04. Ручная замена: P12 получает L.
+
     const r = allocate(participants, stock, [ov('o1', 'P12', 'TSHIRT', 'L', 1)]);
     const p12 = r.assignments.find((a) => a.participantId === 'P12' && a.sku === 'TSHIRT');
     expect(p12).toMatchObject({ size: 'L', requestedSize: 'XL', source: 'manual' });
-    // L было 3: замена P12 + P02, P06 → P08 и P11 без L.
+
     expect(r.shortages).toEqual([
       { participantId: 'P08', sku: 'TSHIRT', size: 'L' },
       { participantId: 'P11', sku: 'TSHIRT', size: 'L' },
@@ -83,7 +83,7 @@ describe('ручные замены', () => {
     const r = allocate(participants, stock, [ov('a', 'P01', 'TSHIRT', 'XL', 1), ov('b', 'P09', 'TSHIRT', 'XL', 2)]);
     expect(r.assignments.find((a) => a.participantId === 'P01' && a.sku === 'TSHIRT')).toMatchObject({ size: 'XL', source: 'manual' });
     expect(r.conflicts).toEqual([expect.objectContaining({ overrideId: 'b', reason: 'no-stock' })]);
-    // Участник с неприменённой заменой распределяется обычным порядком по запрошенному размеру.
+
     expect(r.assignments.find((a) => a.participantId === 'P09' && a.sku === 'TSHIRT')).toMatchObject({ size: 'S', source: 'auto' });
     expect(checkBalance(stock, r)).toEqual([]);
   });

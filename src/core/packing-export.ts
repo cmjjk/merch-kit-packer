@@ -1,7 +1,3 @@
-/**
- * Упаковочные листы и выгрузки CSV. Строятся из одного и того же результата распределения,
- * поэтому печатный лист, таблица выдачи и CSV не расходятся.
- */
 import type { AllocationResult } from './allocator';
 import { compareSizes, type Participant, type StockItem } from './csv-import';
 import { toCsv } from './csv';
@@ -113,7 +109,6 @@ export function remainingCsv(result: AllocationResult, delimiter: Delimiter = ',
   return toCsv(['sku', 'size', 'initial_qty', 'issued_qty', 'remaining_qty', 'shortage_qty'], rows, delimiter);
 }
 
-/** Остатки в формате импорта (sku,size,qty,name) — чтобы продолжить с того, что осталось. */
 export function stockCsv(items: StockItem[], delimiter: Delimiter = ','): string {
   return toCsv(['sku', 'size', 'qty', 'name'], items.map((i) => [i.sku, i.size, i.qty, i.name]), delimiter);
 }

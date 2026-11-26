@@ -6,10 +6,6 @@ import { openFresh, stepTo, waitSaved } from './helpers';
 const script = fileURLToPath(new URL('../scripts/make-synthetic.mjs', import.meta.url));
 const gen = (n: number, kind: string) => execFileSync(process.execPath, [script, String(n), kind], { encoding: 'utf8' });
 
-/**
- * Замер внутри страницы: от действия пользователя (keydown/click в фазе перехвата) до момента,
- * когда в DOM появился ожидаемый текст. Так не мешают интервалы опроса expect() в Playwright.
- */
 async function arm(page: Page, testId: string, text: string): Promise<void> {
   await page.evaluate(
     ([id, want]) => {
@@ -71,8 +67,6 @@ async function takeEvents(page: Page) {
   });
 }
 
-// Вставка — через буфер обмена (Ctrl+V), как у пользователя. locator.fill() вставляет многострочный текст
-// через редакторский конвейер построчно (~3 000 перерасчётов раскладки) и даёт ложные 1,8 с.
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
 
 test('1 000 участников: вставка, расчёт, ввод и автосохранение', async ({ page }) => {
@@ -100,16 +94,15 @@ test('1 000 участников: вставка, расчёт, ввод и ав
   const resultMs = await measured(page);
   const resultEv = await takeEvents(page);
   const shortage = await page.getByTestId('kpi-shortage').textContent();
-  // Таблица выдачи — порциями по 100.
+
   await expect(page.getByTestId('issue-row')).toHaveCount(100);
   await page.getByRole('button', { name: 'Показать ещё 100' }).click();
   await expect(page.getByTestId('issue-row')).toHaveCount(200);
-  // Длинный дефицит показывается частями, полный список — по кнопке.
+
   await expect(page.getByTestId('shortage-row')).toHaveCount(100);
   await page.getByRole('button', { name: `Показать все (${shortage})` }).click();
   await expect(page.getByTestId('shortage-row')).toHaveCount(Number(shortage));
 
-  // Набор текста в поле CSV с 1 000 строк.
   await stepTo(page, 'Участники');
   await area.focus();
   await page.keyboard.press('Control+End');
@@ -118,7 +111,6 @@ test('1 000 участников: вставка, расчёт, ввод и ав
   await expect(page.getByTestId('participants-status')).toContainText('Строк: 1001');
   const typingEv = await takeEvents(page);
 
-  // Автосохранение при пяти больших проектах: от нажатия до «Сохранено» (включая задержку 400 мс).
   await waitSaved(page);
   for (let i = 0; i < 4; i += 1) {
     await page.getByRole('button', { name: 'Новый', exact: true }).click();

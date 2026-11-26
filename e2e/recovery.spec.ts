@@ -18,7 +18,7 @@ test('правка и сразу перезагрузка: изменение н
   await waitSaved(page);
   await stepTo(page, 'Остатки');
   await page.getByLabel('Количество, строка TSHIRT L').fill('7');
-  // Без ожидания автосохранения.
+
   await page.reload();
   await stepTo(page, 'Остатки');
   await expect(page.getByLabel('Количество, строка TSHIRT L')).toHaveValue('7');
@@ -36,9 +36,9 @@ test('две вкладки с одним проектом: вторая вид�
   await stepTo(page, 'Остатки');
   await page.getByLabel('Количество, строка TSHIRT L').fill('5');
   await waitSaved(page);
-  // Вторая вкладка без перезагрузки получает новую версию.
+
   await expect(other.getByLabel('Количество, строка TSHIRT L')).toHaveValue('5');
-  // Правка во второй вкладке не откатывает первую.
+
   await other.getByLabel('Количество, строка TSHIRT XL').fill('2');
   await waitSaved(other);
   await page.reload();
@@ -82,17 +82,16 @@ test('одновременные правки в двух вкладках: ко
   await other.goto(page.url());
   await stepTo(page, 'Остатки');
   await stepTo(other, 'Остатки');
-  // Обе правки сделаны до автосохранения (400 мс).
+
   await page.getByLabel('Количество, строка TSHIRT L').fill('5');
   await other.getByLabel('Количество, строка TSHIRT XL').fill('9');
   await expect(other.getByTestId('conflict-banner')).toBeVisible({ timeout: 5_000 });
   await expect(page.getByTestId('conflict-banner')).toHaveCount(0);
-  // Вторая вкладка берёт чужую версию: L=5 из первой, своя правка XL отброшена.
+
   await other.getByRole('button', { name: 'Загрузить версию из другой вкладки' }).click();
   await expect(other.getByLabel('Количество, строка TSHIRT L')).toHaveValue('5');
   await expect(other.getByLabel('Количество, строка TSHIRT XL')).toHaveValue('1');
 
-  // Снова конфликт, теперь «оставить мою»: первая вкладка получает версию второй.
   await page.getByLabel('Количество, строка TSHIRT M').fill('6');
   await other.getByLabel('Количество, строка TSHIRT S').fill('8');
   await expect(other.getByTestId('conflict-banner')).toBeVisible({ timeout: 5_000 });

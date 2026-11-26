@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Собирает тексты лицензий production-зависимостей, чей код попадает в dist/, в public/THIRD_PARTY_LICENSES.txt.
-// Запуск: node scripts/third-party-licenses.mjs (выполняется автоматически перед сборкой).
+
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

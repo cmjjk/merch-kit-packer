@@ -1,6 +1,3 @@
-# Публикация статической сборки на GitHub Pages.
-# В настройках репозитория: Settings → Pages → Build and deployment → Source: GitHub Actions.
-# Версии действий сверены с https://vite.dev/guide/static-deploy.html (ноябрь 2026).
 name: Deploy to GitHub Pages
 
 on:

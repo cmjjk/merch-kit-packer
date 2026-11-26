@@ -84,10 +84,8 @@ npm run verify              # всё подряд
 
 ## Публикация
 
-Инструкция и промпт для агента — в [`PUBLISH_TO_GITHUB.md`](PUBLISH_TO_GITHUB.md), workflow GitHub Pages — `.github/workflows/pages.yml`.
+Инструкция по публикации — в [`PUBLISH_TO_GITHUB.md`](PUBLISH_TO_GITHUB.md), workflow GitHub Pages — `.github/workflows/pages.yml`.
 
-## Как создан проект
-
-Код, тесты и документация созданы ИИ-ассистентом Claude (Anthropic) в агентной среде на базе Claude Code по техническому заданию 202 из пакета мини-проектов. Результаты проверок — в `docs/ACCEPTANCE.md`.
+Результаты проверок — в [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md).
 
 Лицензия на код проекта не назначена: выберите её перед публичной публикацией. Тексты лицензий библиотек, попавших в сборку, лежат в `dist/THIRD_PARTY_LICENSES.txt`.

@@ -20,7 +20,6 @@ export async function stepTo(page: Page, title: string): Promise<void> {
   await page.getByRole('navigation', { name: 'Шаги' }).getByRole('button', { name: new RegExp(title) }).click();
 }
 
-/** Пустой проект → импорт демо-участников и остатков из файлов, как сделает пользователь. */
 export async function importDemoFiles(page: Page, stockFile = 'stock-10-tshirts.csv'): Promise<void> {
   await page.getByRole('button', { name: 'Создать пустой проект' }).click();
   await page.getByTestId('participants-file').setInputFiles(demoFile('participants-12.csv'));

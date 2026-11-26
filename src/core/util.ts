@@ -1,17 +1,15 @@
-/** crypto.randomUUID есть только в защищённом контексте (https, localhost). */
 export function makeId(): string {
   const c = globalThis.crypto as Crypto | undefined;
   if (c && typeof c.randomUUID === 'function') {
     try {
       return c.randomUUID();
     } catch {
-      /* запасной вариант ниже */
+
     }
   }
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-/** Скачивание текста как файла. CSV получает BOM, чтобы Excel распознал UTF-8. */
 export function downloadText(filename: string, text: string, mime: string): void {
   const body = mime.startsWith('text/csv') ? `\uFEFF${text}` : text;
   const blob = new Blob([body], { type: mime });
@@ -29,7 +27,6 @@ export function readFileText(file: File): Promise<string> {
   return file.text();
 }
 
-/** Имя файла из названия проекта: латиница/кириллица/цифры, остальное — дефисы. */
 export function fileSlug(name: string): string {
   return (
     name

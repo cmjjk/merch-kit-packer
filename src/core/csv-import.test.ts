@@ -17,7 +17,7 @@ describe('parseCsv', () => {
 
   it('точка с запятой и табуляция определяются автоматически', () => {
     expect(parseCsv('id;name\n1;A').rows[0].cells).toEqual(['1', 'A']);
-    // вставка из таблицы: табуляция, запятая внутри значения — часть текста
+
     expect(parseCsv('id\tname\n1\tИванов, мл.').rows[0].cells).toEqual(['1', 'Иванов, мл.']);
   });
 

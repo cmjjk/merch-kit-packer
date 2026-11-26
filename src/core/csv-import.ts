@@ -1,15 +1,7 @@
-/**
- * Импорт CSV участников и остатков с построчной проверкой.
- *
- * Участники: id,name[,team][,comment],<SKU>,<SKU>… — в колонке позиции стоит размер.
- *   ONE — безразмерная позиция (бейдж, стикеры), «-» — позиция участнику не нужна,
- *   пустая ячейка — ошибка «пустой размер».
- * Остатки: sku,size,qty[,name]. Для безразмерных позиций size = ONE.
- */
 import { parseCsv } from './csv';
 
 export const ONE_SIZE = 'ONE';
-/** Подпись размера для людей: код ONE остаётся в CSV, на экране и в листах — «без размера». */
+
 export const sizeLabel = (size: string) => (size === ONE_SIZE ? 'без размера' : size);
 export const NOT_NEEDED = '-';
 
@@ -22,7 +14,7 @@ export interface Participant {
   id: string;
   name: string;
   team: string;
-  /** Номер строки CSV — порядок распределения. */
+
   line: number;
   needs: Need[];
 }
@@ -44,7 +36,7 @@ export interface ParticipantsImport {
   participants: Participant[];
   skus: string[];
   errors: RowError[];
-  /** Ошибки уровня файла: нет колонок id/name, нет позиций и т. п. */
+
   fileErrors: string[];
   rowCount: number;
 }
@@ -163,7 +155,6 @@ export function parseParticipants(text: string): ParticipantsImport {
   return { participants, skus: skuCols.map((c) => c.sku), errors, fileErrors, rowCount: table.rows.length };
 }
 
-/** Все строки CSV остатков как черновик таблицы (ошибочные не отбрасываются — их исправляют в таблице). */
 export function stockDraftFromCsv(text: string): StockDraftRow[] {
   const table = parseCsv(text);
   const cols = table.header.map((h) => canon(h));
@@ -201,7 +192,6 @@ export interface StockDraftRow {
   name: string;
 }
 
-/** Проверка строк остатков — общая для импорта CSV и ручного редактирования таблицы. */
 export function validateStockRows(rows: StockDraftRow[]): { items: StockItem[]; errors: RowError[] } {
   const errors: RowError[] = [];
   const items: StockItem[] = [];
@@ -229,7 +219,6 @@ export function validateStockRows(rows: StockDraftRow[]): { items: StockItem[]; 
 
 const SIZE_ORDER = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL', 'XXXL', '4XL', ONE_SIZE];
 
-/** Порядок размеров для отображения: XS < S < M < L < XL …, числа по возрастанию, остальное по алфавиту. */
 export function compareSizes(a: string, b: string): number {
   const ia = SIZE_ORDER.indexOf(a);
   const ib = SIZE_ORDER.indexOf(b);

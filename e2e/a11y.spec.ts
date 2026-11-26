@@ -8,7 +8,7 @@ async function focusedInfo(page: Page) {
     const el = document.activeElement as HTMLElement | null;
     if (!el || el === document.body) return null;
     const r = el.getBoundingClientRect();
-    // Учитываем прокрутку внутри контейнеров таблиц, иначе смещение контейнера выглядит как скачок фокуса.
+
     let inner = 0;
     for (let n: HTMLElement | null = el.parentElement; n; n = n.parentElement) inner += n.scrollTop;
     return { y: r.top + window.scrollY + inner - document.documentElement.scrollTop, text: (el.getAttribute('aria-label') ?? el.textContent ?? el.id).trim().slice(0, 40) };
@@ -67,7 +67,7 @@ test('импорт с клавиатуры: кнопка открывает вы
   await chooser.setFiles(demoFile('participants-12.csv'));
   await expect(page.getByTestId('participants-status')).toContainText('Строк: 12');
   await expect(page.getByTestId('announcer')).toHaveText('Загружен файл participants-12.csv');
-  // Дальше — только клавиатурой.
+
   await page.getByRole('button', { name: 'Дальше: остатки' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: '2. Остатки склада' })).toBeFocused();
@@ -92,7 +92,7 @@ test('диалог замены: Esc закрывает и возвращает 
   await dialog.getByRole('button', { name: 'Подтвердить замену' }).focus();
   await page.keyboard.press('Enter');
   await expect(dialog).toBeHidden();
-  // Строка дефицита P12 исчезла вместе с кнопкой — фокус должен оказаться в осмысленном месте.
+
   const focused = await page.evaluate(() => {
     const el = document.activeElement as HTMLElement | null;
     return el && el !== document.body ? (el.getAttribute('aria-label') ?? el.textContent ?? '').trim() : null;

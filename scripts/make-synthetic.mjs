@@ -1,8 +1,5 @@
 #!/usr/bin/env node
-// Синтетические данные для замеров: N участников и остатки примерно на 90% потребности.
-//   node scripts/make-synthetic.mjs 1000 participants > /tmp/participants-1000.csv
-//   node scripts/make-synthetic.mjs 1000 stock > /tmp/stock-1000.csv
-// Генератор детерминированный: одинаковые N дают одинаковые файлы.
+
 const n = Number(process.argv[2] ?? 1000);
 const kind = process.argv[3] ?? 'participants';
 let seed = 42;

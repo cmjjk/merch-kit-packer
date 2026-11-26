@@ -18,12 +18,11 @@ test.describe('сценарий приёмки ТЗ', () => {
     await expect(rows.nth(0)).toContainText('L');
     await expect(rows.nth(1)).toHaveAttribute('data-participant', 'P12');
     await expect(rows.nth(1)).toContainText('XL');
-    // Собранная часть неполного комплекта видна в таблице выдачи.
+
     const p11 = page.locator('[data-testid="issue-row"][data-participant="P11"]');
     await expect(p11.getByTestId('cell-TSHIRT')).toHaveText('нет L');
     await expect(p11.getByTestId('cell-BADGE')).toHaveText('без размера');
 
-    // Добавляем две футболки нужных размеров прямо в таблице остатков.
     await stepTo(page, 'Остатки');
     await page.getByLabel('Количество, строка TSHIRT L').fill('4');
     await page.getByLabel('Количество, строка TSHIRT XL').fill('2');
@@ -32,14 +31,12 @@ test.describe('сценарий приёмки ТЗ', () => {
     await expect(page.getByTestId('no-shortage')).toBeVisible();
     await expect(page.getByTestId('kpi-complete')).toHaveText('12');
 
-    // Итоговые количества сходятся с остатками: выдано + осталось = было.
     for (const row of await page.getByTestId('position-row').all()) {
       const [, , was, issued, left] = (await row.locator('td').allTextContents()).map((t) => t.trim());
       expect(Number(issued) + Number(left)).toBe(Number(was));
     }
     await expect(page.locator('[data-testid="position-row"][data-key="TSHIRT|L"] td').nth(4)).toHaveText('0');
 
-    // Проект переживает перезагрузку.
     await waitSaved(page);
     await page.reload();
     await stepTo(page, 'Распределение');
@@ -68,7 +65,6 @@ test.describe('ошибки CSV', () => {
     await stepTo(page, 'Распределение');
     await expect(page.getByText('Исправьте ошибки в CSV участников: 2 стр.')).toBeVisible();
 
-    // «Показать в тексте» выделяет строку в редакторе.
     await stepTo(page, 'Участники');
     await errors.nth(1).getByRole('button', { name: 'Показать в тексте' }).click();
     const area = page.getByLabel('Текст CSV (можно вставить или исправить прямо здесь)');
@@ -104,7 +100,7 @@ test.describe('ручные замены', () => {
     await expect(dialog).toBeVisible();
     await dialog.getByLabel('Выдать размер').selectOption('L');
     await expect(dialog.getByTestId('override-preview')).toContainText('Появится дефицит у: Захар Тополев (TSHIRT L)');
-    // Отмена ничего не меняет.
+
     await dialog.getByRole('button', { name: 'Отмена' }).click();
     await expect(page.getByTestId('override')).toHaveCount(0);
 
@@ -119,7 +115,6 @@ test.describe('ручные замены', () => {
     await expect(page.getByTestId('shortage-row')).toHaveCount(2);
     await expect(page.locator('[data-testid="shortage-row"][data-participant="P08"]')).toBeVisible();
 
-    // Лист упаковки повторяет таблицу.
     await stepTo(page, 'Листы упаковки');
     const sheet = page.locator('[data-testid="sheet"][data-participant="P12"]');
     await expect(sheet.locator('[data-sku="TSHIRT"]')).toContainText('L');
@@ -130,7 +125,6 @@ test.describe('ручные замены', () => {
     await stepTo(page, 'Распределение');
     await expect(page.getByTestId('override')).toHaveCount(1);
 
-    // Отмена замены возвращает исходное распределение.
     await page.getByTestId('override').getByRole('button', { name: /Отменить замену/ }).click();
     await expect(page.locator('[data-testid="shortage-row"][data-participant="P12"]')).toBeVisible();
   });

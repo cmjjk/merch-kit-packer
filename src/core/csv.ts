@@ -1,11 +1,5 @@
-/**
- * Разбор и запись CSV по RFC 4180: кавычки, экранирование "", переводы строк внутри кавычек.
- * Разделитель — запятая, точка с запятой (Excel в русской локали сохраняет с «;») или табуляция
- * (так вставляются ячейки из Excel и Google Таблиц). Определяется по строке заголовка.
- */
-
 export interface CsvRow {
-  /** Номер строки в исходном тексте (с 1), где начинается запись. */
+
   line: number;
   cells: string[];
 }
@@ -14,7 +8,7 @@ export interface CsvTable {
   delimiter: Delimiter;
   header: string[];
   rows: CsvRow[];
-  /** Ошибки синтаксиса: незакрытая кавычка и т. п. */
+
   syntaxErrors: Array<{ line: number; message: string }>;
 }
 
@@ -55,7 +49,7 @@ export function parseCsv(input: string): CsvTable {
   };
   const pushRecord = () => {
     pushCell();
-    // Пустые строки пропускаем.
+
     if (!(cells.length === 1 && cells[0].trim() === '')) records.push({ line: recordLine, cells });
     cells = [];
   };
@@ -113,7 +107,7 @@ export function parseCsv(input: string): CsvTable {
 }
 
 function escapeCell(value: string, delimiter: string): string {
-  // Защита от формул при открытии в Excel: значения, начинающиеся с = + - @, экранируются апострофом.
+
   const safe = /^[=+\-@\t\r]/.test(value) && !/^-?\d+([.,]\d+)?$/.test(value) && value !== '-' ? `'${value}` : value;
   return /["\r\n]/.test(safe) || safe.includes(delimiter) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }

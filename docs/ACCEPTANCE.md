@@ -135,7 +135,7 @@ npm run build && npm run e2e
 | Лицензии | `dist/THIRD_PARTY_LICENSES.txt` (react, react-dom, scheduler — MIT), собственные демоданные и иконка (`docs/ASSETS.md`) |
 | Секреты и личные данные | нет. Демо-имена вымышленные, `.env` нет |
 | Абсолютные пути | нет |
-| Документы | README, CLAUDE.md, PUBLISH_TO_GITHUB.md заполнены по проверенным командам, плейсхолдеров нет |
+| Документы | README, PUBLISH_TO_GITHUB.md заполнены по проверенным командам, плейсхолдеров нет |
 | GitHub Pages | `.github/workflows/pages.yml` (checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5) |
 
 **Проверка ZIP-кандидата.** Архив `202-merch-kit-packer.zip` распаковывается во временную папку, затем выполняются команды README: `npm ci`, `npm run typecheck`, `npm test`, `npm run e2e:install`, `npx playwright test` по `dist/` из архива (включая импорт `demo/participants-12.csv` с ожидаемым дефицитом 2), `npm run build`, повторный `npx playwright test`, HTTP-смоук `serve-static.mjs` и `python3 -m http.server`. Результат и SHA-256 записываются снаружи архива: `verification/202-merch-kit-packer-*.md` в рабочем пространстве выпуска.

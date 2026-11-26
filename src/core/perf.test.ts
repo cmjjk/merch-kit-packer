@@ -40,7 +40,7 @@ describe('замер ядра на синтетических данных', () 
         shortages: a.value.shortages.length,
         complete: summarize(sheets.value, a.value).completeKits,
       };
-      // Ориентир: даже 10 000 строк укладываются в доли секунды.
+
       expect(p.ms + a.ms + sheets.ms).toBeLessThan(n === 1000 ? 100 : 1000);
     }
     console.log(`PERF202-CORE ${JSON.stringify(out)}`);

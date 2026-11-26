@@ -54,7 +54,7 @@ export function StockStep({ headingRef, rows, check, skus, onChange, onNext, ann
       return;
     }
     setFileErrors([]);
-    // Строки берём как есть (включая ошибочные), чтобы пользователь исправил их в таблице.
+
     const draft = stockDraftFromCsv(text);
     if (rows.length > 0) setPendingImport({ rows: draft, name: f.name });
     else applyImport(draft, f.name);

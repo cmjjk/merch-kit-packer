@@ -1,19 +1,10 @@
-/**
- * allocate(participants, stock, overrides) → assignments, shortages, remaining, conflicts
- *
- * 1. Остатки копируются из исходных: повторный расчёт всегда строится от входа, а не от прошлого результата.
- * 2. Подтверждённые ручные назначения списываются первыми, в порядке подтверждения.
- * 3. Участники проходятся в порядке строк CSV. Для каждой ещё не закрытой позиции списывается
- *    единица нужного артикула и размера или фиксируется дефицит за участником. Собранная часть комплекта сохраняется.
- * Каждое изделие списывается один раз: для каждой позиции выдано + остаток = исходное количество.
- */
 import { compareSizes, type Participant, type StockItem } from './csv-import';
 
 export interface Override {
   id: string;
   participantId: string;
   sku: string;
-  /** Размер, который выдаётся вместо запрошенного. */
+
   size: string;
   confirmedAt: number;
 }
@@ -50,7 +41,7 @@ export interface PositionSummary {
   initial: number;
   issued: number;
   remaining: number;
-  /** Сколько единиц этой позиции не хватило участникам. */
+
   short: number;
 }
 
@@ -147,7 +138,6 @@ export function allocate(participants: Participant[], stock: StockItem[], overri
   };
 }
 
-/** Проверка инварианта: по каждой позиции выдано + остаток = исходное количество, выдано не больше исходного. */
 export function checkBalance(stock: StockItem[], result: AllocationResult): string[] {
   const problems: string[] = [];
   const issued = new Map<string, number>();
